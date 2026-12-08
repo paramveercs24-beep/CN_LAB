@@ -1,0 +1,40 @@
+import socket
+
+s = socket.socket()
+s.bind(('localhost', 1234))
+s.listen(1)
+
+print("Server waiting...")
+
+conn, addr = s.accept()
+print("Client connected")
+
+filename = conn.recv(1024).decode()
+
+try:
+    f = open(filename, 'r')
+    data = f.read()
+    conn.send(data.encode())
+    f.close()
+except:
+    conn.send("File not found".encode())
+
+conn.close()
+s.close()
+
+
+
+
+import socket
+
+s = socket.socket()
+s.connect(('localhost', 1234))
+
+filename = input("Enter filename: ")
+s.send(filename.encode())
+
+data = s.recv(4096).decode()
+print("File contents:")
+print(data)
+
+s.close()
